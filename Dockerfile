@@ -13,9 +13,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # 拷贝启动脚本并赋予执行权限
 COPY entrypoint.sh /app/entrypoint.sh
-RUN chmod +x /app/start.sh
+RUN chmod +x /app/entrypoint.sh
 
 # 暴露端口
-EXPOSE 10022
+EXPOSE 3000
 
 ENTRYPOINT ["/app/entrypoint.sh"]
