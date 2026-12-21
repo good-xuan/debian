@@ -18,6 +18,6 @@ COPY entrypoint.sh /app/entrypoint.sh
 RUN chmod +x /app/entrypoint.sh
 
 # 暴露端口
-EXPOSE 3000
+EXPOSE 3000/tcp 3000/udp
 
 ENTRYPOINT ["/app/entrypoint.sh"]
