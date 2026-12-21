@@ -1,21 +1,28 @@
-FROM debian
+FROM debian:stable-slim
 
-# 安装基础组件及 openssh-server
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends \
-    systemd \
-    dbus \
-    openssh-server \
-    && rm -rf /var/lib/apt/lists/*
+ENV DEBIAN_FRONTEND=noninteractive
 
-# 允许 root 远程密码登录并启用 SSH
-RUN sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh/sshd_config && \
-    systemctl set-default multi-user.target && \
-    systemctl enable ssh
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      openrc \
+      openssh-server \
+      ca-certificates \
+ && rm -rf /var/lib/apt/lists/* /etc/ssh/ssh_host_* \
+ && mkdir -p /run/openrc /run/sshd /root/.ssh /app \
+ && chmod 700 /root/.ssh \
+ && touch /run/openrc/softlevel \
+ && printf '%s\n' \
+      'rc_sys="docker"' \
+      'rc_provide="loopback net"' \
+      >> /etc/rc.conf \
+ && sed -i -E '/^[1-6]:/d' /etc/inittab 2>/dev/null || true \
+ && rc-update add ssh default
 
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 
+WORKDIR /app
 EXPOSE 22
 
-WORKDIR /root
-
-CMD ["/lib/systemd/systemd"]
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
+CMD ["/sbin/init"]
