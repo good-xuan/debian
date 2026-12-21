@@ -44,5 +44,7 @@ jobs:
         with:
           context: .
           push: true
+          # 如需同时支持 amd64 和 arm64，取消下面这行注释
+          # platforms: linux/amd64,linux/arm64
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
