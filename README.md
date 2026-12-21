@@ -49,7 +49,7 @@
 
 ## 运行示例
 
-修复上述 `Dockerfile` 问题后：
+
 
 ```sh
 docker run -d --name debian-xray \
