@@ -18,4 +18,4 @@ RUN chmod +x /app/start.sh
 # 暴露端口
 EXPOSE 10022
 
-ENTRYPOINT ["/app/start.sh"]
+ENTRYPOINT ["/app/entrypoint.sh"]
