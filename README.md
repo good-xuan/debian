@@ -45,14 +45,7 @@
 | `FORCE_UPDATE` | `0` | 设为 `1` 时强制重新下载 Xray-core |
 | `TEST_ONLY` | `0` | 设为 `1` 时仅生成并校验配置，不启动 Xray |
 
-## 当前仓库已知问题（建议修复）
 
-读取 `debian-xray` 分支时发现以下 4 处问题：
-
-1. **`Dockerfile` 授权文件名错误**：`COPY entrypoint.sh /app/entrypoint.sh` 后紧跟 `RUN chmod +x /app/start.sh`，会导致 `docker build` 失败（应改为 `chmod +x /app/entrypoint.sh`）。
-2. **`Dockerfile` 缺少运行时依赖**：`entrypoint.sh` 启动前检查 `jq`、`wget`、`unzip`，但 `Dockerfile` 中未安装 `jq` 和 `wget`，容器启动时会直接退出。
-3. **暴露端口不一致**：`Dockerfile` 为 `EXPOSE 10022`，而 `entrypoint.sh` 默认监听 `PORT=3000`。
-4. **GitHub Actions 配置残留**：`.github/workflows/docker-build.yml` 仅在 `push` 到 `main` 分支时自动触发（不包含 `debian-xray`），且 `workflow_dispatch` 的默认 `version` 为 `"ttyd"`。
 
 ## 运行示例
 
