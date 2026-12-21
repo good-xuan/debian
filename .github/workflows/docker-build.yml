@@ -8,7 +8,7 @@ on:
       version:
         description: "版本号 (例如: v1.0.0)"
         required: true
-        default: "ttyd"
+        default: "debian-xray"
 
 env:
   REGISTRY: ghcr.io
